@@ -1,0 +1,54 @@
+app:
+  name: imitation_platform
+  data_dir: data
+  checkpoints_dir: checkpoints
+  logs_dir: logs
+
+capture:
+  fps: 15
+  monitor: primary
+  region: null
+  image_width: 224
+  image_height: 224
+  color_mode: rgb
+
+dataset:
+  sequence_length: 8
+  stride: 1
+  validation_split: 0.15
+  test_split: 0.15
+
+model:
+  backbone: resnet18
+  pretrained: true
+  hidden_size: 256
+  num_layers: 1
+  dropout: 0.1
+
+training:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  mixed_precision: true
+  num_workers: 4
+  patience: 8
+  gradient_accumulation_steps: 1
+  seed: 42
+
+inference:
+  fps: 15
+  confidence_threshold: 0.7
+  max_mouse_delta: 50
+  dry_run: true
+  emergency_stop_key: F8
+  click_cooldown_ms: 100
+  key_cooldown_ms: 50
+  max_session_seconds: 3600
+  allowed_keys: []
+
+loss_weights:
+  mouse: 1.0
+  click: 1.0
+  keyboard: 1.0
+  scroll: 0.5
